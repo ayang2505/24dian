@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff7ea">
+  <meta name="description" content="24点大冒险：用 1-9 四张数字牌算 24 的趣味小游戏，含 24 关闯关模式和 2-4 人同屏轮流对战模式。">
+  <title>24点大冒险 · 闯关与对战</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" type="button" data-action="brand" title="返回首页">
+      <svg class="brand-mascot" viewBox="0 0 200 200" aria-hidden="true">
+        <path d="M100 46 C100 30 108 22 120 18" fill="none" stroke="#2F2A4A" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="124" cy="16" r="10" fill="#FF6B6B" stroke="#2F2A4A" stroke-width="6"/>
+        <rect x="46" y="44" width="108" height="136" rx="26" fill="#FFF3C9" stroke="#2F2A4A" stroke-width="7"/>
+        <rect x="64" y="60" width="72" height="46" rx="14" fill="#FFB703" stroke="#2F2A4A" stroke-width="6"/>
+        <text x="100" y="95" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="900" fill="#2F2A4A">24</text>
+        <circle cx="82" cy="128" r="6" fill="#2F2A4A"/>
+        <circle cx="118" cy="128" r="6" fill="#2F2A4A"/>
+        <path d="M88 140 Q100 154 112 140" fill="none" stroke="#2F2A4A" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <span>24点大冒险</span>
+    </button>
+    <div class="top-actions">
+      <button class="icon-btn" type="button" data-action="save-code" aria-label="存档码" title="存档码：导出/导入进度">💾</button>
+      <button class="icon-btn" type="button" id="btn-sound" data-action="sound" aria-label="关闭音效" title="音效：开">🔊</button>
+      <button class="icon-btn" type="button" data-action="rules" aria-label="玩法说明" title="玩法说明">❓</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 首页 ================= -->
+    <section class="screen active" id="screen-home">
+      <div class="hero">
+        <div class="hero-mascot">
+          <svg viewBox="0 0 200 200" role="img" aria-label="24 点小精灵">
+            <path d="M100 46 C100 30 108 22 120 18" fill="none" stroke="#2F2A4A" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="124" cy="16" r="9" fill="#FF6B6B" stroke="#2F2A4A" stroke-width="5"/>
+            <rect x="46" y="44" width="108" height="136" rx="26" fill="#FFF3C9" stroke="#2F2A4A" stroke-width="6"/>
+            <rect x="64" y="60" width="72" height="46" rx="14" fill="#FFB703" stroke="#2F2A4A" stroke-width="5"/>
+            <text x="100" y="94" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="900" fill="#2F2A4A">24</text>
+            <circle cx="82" cy="128" r="5" fill="#2F2A4A"/>
+            <circle cx="118" cy="128" r="5" fill="#2F2A4A"/>
+            <circle cx="67" cy="138" r="7" fill="#FF8FA3"/>
+            <circle cx="133" cy="138" r="7" fill="#FF8FA3"/>
+            <path d="M88 140 Q100 154 112 140" fill="none" stroke="#2F2A4A" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1><span class="t24">24</span>点大冒险</h1>
+        <p class="hero-sub">四张数字牌，用 <strong>+ − × ÷</strong> 算出 <strong>24</strong>！</p>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode-card mode-campaign" type="button" data-action="go-campaign">
+          <span class="mode-emoji">🗺️</span>
+          <span class="mode-title">闯关模式</span>
+          <span class="mode-desc">4 大章节 · 24 关，从加减热身到分数挑战，一关一关变厉害</span>
+          <span class="mode-meta" id="campaign-progress-text">已通过 0/24 关 · ⭐ 0/72</span>
+          <span class="mode-cta" id="go-campaign-cta">开始闯关 →</span>
+        </button>
+        <button class="mode-card mode-battle" type="button" data-action="go-battle">
+          <span class="mode-emoji">⚔️</span>
+          <span class="mode-title">对战模式</span>
+          <span class="mode-desc">2-4 人同屏轮流答题，每人回合相同，比谁算得又快又准</span>
+          <span class="mode-meta">同屏轮流 · 计分排行</span>
+          <span class="mode-cta">召集小伙伴 →</span>
+        </button>
+      </div>
+
+      <button class="howto-strip" type="button" data-action="rules">📖 第一次玩？点这里看 30 秒玩法说明</button>
+    </section>
+
+    <!-- ================= 闯关地图 ================= -->
+    <section class="screen" id="screen-campaign">
+      <div class="screen-head">
+        <button class="btn btn-ghost" type="button" data-action="go-home">← 返回</button>
+        <h2>闯关地图</h2>
+        <div class="star-bank" title="已获得的星星">⭐ <span id="campaign-stars">0</span>/72</div>
+      </div>
+      <div class="chapter-list" id="chapter-list"></div>
+    </section>
+
+    <!-- ================= 对战设置 ================= -->
+    <section class="screen" id="screen-battle">
+      <div class="screen-head">
+        <button class="btn btn-ghost" type="button" data-action="go-home">← 返回</button>
+        <h2>对战设置</h2>
+        <span class="head-spacer" aria-hidden="true"></span>
+      </div>
+      <div class="setup-card">
+        <div class="field">
+          <label>👥 参赛人数</label>
+          <div class="seg" id="player-count-seg" role="group" aria-label="参赛人数">
+            <button class="seg-btn" type="button" data-action="set-count" data-count="2">2 人</button>
+            <button class="seg-btn" type="button" data-action="set-count" data-count="3">3 人</button>
+            <button class="seg-btn" type="button" data-action="set-count" data-count="4">4 人</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>✏️ 玩家昵称（不填就用默认名）</label>
+          <div class="names-grid" id="player-names"></div>
+        </div>
+        <div class="field">
+          <label>🎯 题目难度</label>
+          <div class="seg" id="battle-diff-seg" role="group" aria-label="题目难度">
+            <button class="seg-btn" type="button" data-action="set-diff" data-diff="easy">简单</button>
+            <button class="seg-btn" type="button" data-action="set-diff" data-diff="normal">普通</button>
+            <button class="seg-btn" type="button" data-action="set-diff" data-diff="hard">挑战</button>
+          </div>
+          <div class="field-tip" id="diff-tip"></div>
+        </div>
+        <div class="field">
+          <label>🔁 每人回合数</label>
+          <div class="seg" id="battle-rounds-seg" role="group" aria-label="每人回合数">
+            <button class="seg-btn" type="button" data-action="set-rounds" data-rounds="1">1 回合</button>
+            <button class="seg-btn" type="button" data-action="set-rounds" data-rounds="2">2 回合</button>
+            <button class="seg-btn" type="button" data-action="set-rounds" data-rounds="3">3 回合</button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-xl" type="button" data-action="start-battle">开始对战 ⚔️</button>
+      </div>
+    </section>
+
+    <!-- ================= 游戏界面 ================= -->
+    <section class="screen" id="screen-game">
+      <div class="game-head">
+        <button class="btn btn-ghost" type="button" data-action="quit-game">← 退出</button>
+        <div class="game-title">
+          <div class="game-title-main" id="game-title">第 1 关</div>
+          <div class="game-title-sub" id="game-sub">加减热身</div>
+        </div>
+        <div class="timer-box" id="timer-box"><span aria-hidden="true">⏱</span><span id="timer-text">0:00</span></div>
+      </div>
+      <div class="battle-strip" id="battle-strip" hidden></div>
+      <div class="play-area">
+        <div class="par-hint-wrap"><span class="par-hint" id="par-hint"></span></div>
+        <div class="cards" id="cards"></div>
+        <div class="op-bar" id="op-bar" role="group" aria-label="运算符">
+          <button class="op-btn" type="button" data-action="op" data-op="+" aria-label="加号">+</button>
+          <button class="op-btn" type="button" data-action="op" data-op="-" aria-label="减号">−</button>
+          <button class="op-btn" type="button" data-action="op" data-op="*" aria-label="乘号">×</button>
+          <button class="op-btn" type="button" data-action="op" data-op="/" aria-label="除号">÷</button>
+        </div>
+        <div class="merge-tip" id="merge-tip">先点一张数字牌，再选运算符，最后点另一张牌</div>
+        <div class="hint-box" id="hint-box" hidden></div>
+        <div class="actions">
+          <button class="btn" type="button" id="btn-undo" data-action="undo">↩ 撤销</button>
+          <button class="btn" type="button" id="btn-reset" data-action="reset">🔄 重置</button>
+          <button class="btn btn-sky" type="button" id="btn-hint" data-action="hint">💡 提示</button>
+          <button class="btn btn-warn" type="button" id="btn-skip" data-action="skip" hidden>跳过本回合</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="modal" id="modal-box" role="dialog" aria-modal="true"></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+
+  <script src="js/puzzles.js"></script>
+  <script src="js/math.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
